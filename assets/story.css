@@ -1,0 +1,193 @@
+@font-face{font-family:Bell;src:url(__BODY__) format("truetype");font-weight:300 900;font-display:swap}
+@font-face{font-family:Story;src:url(__DISPLAY__) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Story;src:url(__ITALIC__) format("woff2");font-style:italic;font-weight:500;font-display:swap}
+@font-face{font-family:Story;src:url(__READING__) format("woff2");font-weight:400;font-display:swap}
+:root, body, .gradio-container, gradio-app, .dark {background:#fcf7ed!important;color-scheme:light!important}
+.gradio-container {width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+.gradio-container .main{width:100%!important;max-width:none!important}
+.gradio-container .main,.gradio-container .wrap,.gradio-container .contain {padding:0!important;gap:0!important}
+#story-shell {border:0!important;padding:0!important;overflow:visible!important;background:transparent!important;box-shadow:none!important}
+#response {display:none!important}
+#storybell {--ink:#172f40;--blue:#385163;--gold:#bf812c;--red:#a6342b;--line:#dbd1bc;--paper:#fcf7ed;
+  color:var(--ink);font:500 17px/1.5 Bell,Arial,sans-serif;max-width:1450px;padding:0 clamp(26px,6.1vw,94px);
+  margin:auto;min-height:100svh;display:flex;flex-direction:column;text-align:left;background:var(--paper)}
+#storybell *,#storybell *:before,#storybell *:after {box-sizing:border-box}
+#storybell [hidden]{display:none!important}
+#storybell :where(p,h1,h2,main,footer,figure,nav,form,article,section,header,figcaption){margin:0;padding:0;color:inherit;background:none;display:block;font:inherit}
+#storybell button,#storybell select,#storybell textarea {font:inherit;background:none;color:inherit;border:0;margin:0;box-shadow:none;border-radius:0;text-transform:none;padding:0;letter-spacing:inherit;min-width:0}
+#storybell button, #storybell select {cursor:pointer}
+#storybell button {display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:16px;line-height:1.35;font-weight:650;transition:background .16s,color .16s,transform .16s}
+#storybell button:hover {color:var(--red)}
+#storybell button:active {transform:translateY(1px)}
+#storybell button:disabled{opacity:.45;cursor:default}
+#storybell :focus-visible {outline:3px solid #367184;outline-offset:4px}
+#storybell i[data-icon] {display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:1}
+#storybell i svg {width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#storybell .mast,#storybell footer,#storybell nav,#storybell .prompt-heading,#storybell .bookbar,#storybell .bookbar>div,#storybell .turns{
+  display:flex;align-items:center;justify-content:space-between;gap:20px}
+#storybell .mast{padding:24px 0 21px;border-bottom:1px solid var(--line)}
+#storybell .brand {font:600 36px/1 Story,Georgia,serif;letter-spacing:-1.7px;gap:11px}
+#storybell .brand:hover{color:inherit}
+#storybell nav {gap:32px}
+#storybell .shelf-link {border-radius:100px;border:1px solid #b9b29f;min-height:45px;padding:0 20px}
+#storybell .shelf-link:hover {border-color:var(--red);background:#fffaf1}
+#storybell .sample-sound i {color:var(--red)}
+#storybell main {flex:1}
+#storybell .opening {display:grid;grid-template-columns: minmax(0, 0.88fr) minmax(0,1.12fr);gap:clamp(26px,3vw,54px);align-items:center;padding:clamp(38px,5.6vh,74px) 0}
+#storybell .compose {width:100%;max-width:528px}
+#storybell h1 {display:inline-block;font:600 clamp(60px,6.45vw,95px)/.99 Story,Georgia,serif;letter-spacing:-.052em;position:relative}
+#storybell h1 em {font:italic 500 1em/1.03 Story,Georgia,serif;color:var(--red);letter-spacing:-.049em}
+#storybell .glints {position:absolute;left:103%;top:12%;color:var(--gold);width:.65em;height:.82em}
+#storybell .lede {font-size:clamp(18px,1.48vw,22px);line-height:1.42;letter-spacing:-.012em;font-weight:450;margin:19px 0 24px;color:var(--blue)}
+#storybell .prompt-heading {margin-bottom:8px;gap:8px;min-height:30px}
+#storybell label {font:650 16px/1.4 Bell,Arial,sans-serif;color:var(--ink)}
+#storybell .randomize {gap:6px;color:var(--red);font-size:15px}
+#storybell .randomize i {transform:rotate(-12deg)}
+#storybell .randomize svg {width:19px;height:19px}
+#storybell .prompt-box {position:relative}
+#storybell textarea,#storybell select {appearance:none;display:block;width:100%;border:1px solid #cfc4af;border-radius:13px;background:#fffdf8;box-shadow:0 2px 3px #71481b05}
+#storybell textarea {resize:vertical;min-height:108px;padding:14px 17px 25px;line-height:1.42;font-size:17px;font-weight:450}
+#storybell textarea::placeholder {color:#767771;opacity:1}
+#storybell #char-count {position:absolute;bottom:7px;right:17px;color:#686b67;font-size:13px;background:#fffdf8}
+#storybell .choices {display:grid;grid-template-columns:1.2fr 1fr 1.07fr;gap:14px;margin:17px 0 23px}
+#storybell .choices label {min-width:0;font-size:15px}
+#storybell .choices span {position:relative;display:block;margin-top:6px}
+#storybell select {font-weight:500;font-size:16px;height:50px;padding:0 27px 0 38px;line-height:normal;border-radius:11px;text-overflow:ellipsis}
+#storybell .choices i {position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--blue)}
+#storybell .choices i:last-child {left:auto;right:9px}
+#storybell .choices i:first-child svg {width:18px;height:18px}
+#storybell .choices i:last-child svg {width:17px;height:17px}
+#storybell .primary {background:var(--red);color:white;min-height:58px;border-radius:13px;font-size:19px;gap:11px;padding:12px 24px;
+  box-shadow:inset 0 -2px 0 #78231844,0 5px 12px #a83f2212;letter-spacing:-.015em}
+#storybell .primary:hover {background:#882a23;color:white}
+#storybell .primary i svg {width:24px;height:24px;color:#ffe4ac}
+#storybell #create-story {width:100%}
+#storybell .painting {position:relative;align-self:center;text-align:center;margin:0 -3.2% 0 -1.5%}
+#storybell .painting img {display:block;width:100%;height:auto;mix-blend-mode:multiply;
+ mask-image:radial-gradient(ellipse 52% 52% at center,black 88%,#000c 95%,transparent 100%)}
+#storybell .painting figcaption {margin:6px 0 -12px}
+#storybell .sample-book {color:var(--ink);font-size:16px;min-height:42px}
+#storybell .sample-book i:first-child {color:var(--red)}
+#storybell footer {padding:19px 0 24px;border-top:1px solid var(--line);font-size:14px;color:#596365}
+#storybell footer button {font-size:14px;gap:7px}
+#storybell footer svg {width:17px;height:17px}
+#storybell h2 {font:600 clamp(34px,4vw,55px)/1.1 Story,Georgia,serif;text-align:center;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:anywhere;outline:none}
+#storybell .centered {display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:66vh;gap:18px}
+#storybell .note {font-size:16px;text-align:center;color:var(--blue)}
+#storybell .steps {display:flex;gap:8px;max-width:100%;margin:16px auto;text-align:center;font-size:14px}
+#storybell .steps span {flex:1;border-top:4px solid var(--line);padding:10px clamp(4px,2vw,30px);color:var(--blue)}
+#storybell .steps .done {border-color:var(--ink)}
+#storybell .steps .active {border-color:var(--red);color:var(--red)}
+#storybell .book-spinner {position:relative;color:var(--red);margin:38px 0 4px}
+#storybell .book-spinner svg {width:80px;height:80px;stroke-width:1.2}
+#storybell .book-spinner b {position:absolute;color:var(--gold);font-size:28px;left:0;top:-19px;animation:bellStar 1.6s ease infinite both}
+#storybell .book-spinner b:nth-of-type(2) {left:32px;top:-42px;animation-delay:.3s}
+#storybell .book-spinner b:nth-of-type(3) {left:63px;animation-delay:.6s}
+@keyframes bellStar {from,to{opacity:.25;transform:translateY(3px) scale(.8)}50%{opacity:1;transform:translateY(-5px) scale(1.1)}}
+#storybell .bookbar {margin:24px 0}
+#storybell .bookbar>div {gap:26px}
+#storybell #read-view,#storybell #shelf-view {padding:0 0 32px}
+#storybell .spread{position:relative;display:grid;grid-template-columns:53fr 47fr;margin:25px auto 28px;background:#fffcf5;
+  border:5px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 #ede1c5,0 6px 0 #aea28d,0 8px 0 var(--ink),0 15px 32px #4633121a;max-width:1100px}
+#storybell .picture-page {display:grid;background:#f8eedc;align-items:center;overflow:hidden;border-radius:6px 0 0 6px}
+#storybell .picture-page img {width:100%;display:block;aspect-ratio:1.14;object-fit:cover}
+#storybell .text-page {position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 9%;background:linear-gradient(to right,#a6875933,#c1a47d11 5%,transparent 10%)}
+#storybell .text-page p {font:400 clamp(20px,1.95vw,29px)/1.55 Story,Georgia,serif;letter-spacing:-.012em;text-align:center;text-wrap:pretty;overflow-wrap:anywhere}
+#storybell .flourish {font-size:29px;color:var(--gold);margin-bottom:18px}
+#storybell #leaf {position:absolute;bottom:15px;font:400 18px Story,Georgia,serif}
+#storybell .turns {max-width:660px;margin:0 auto 24px}
+#storybell .turns>button {border:1px solid #b2a68d;border-radius:50%;width:48px;height:48px;background:#fffbf5}
+#storybell .narration {display:flex;flex-direction:column;align-items:center;gap:7px;font-size:14px}
+#storybell .narration button {min-width:174px;font-size:17px;min-height:48px}
+#storybell #saved-books {margin-top:30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,274px),1fr));gap:26px}
+#storybell #saved-books article {background:#fffdf7;padding:12px;border:1px solid var(--line);border-radius:12px}
+#storybell #saved-books article button:first-child {display:flex;width:100%;flex-direction:column;font:600 24px/1.2 Story,Georgia,serif;text-wrap:balance}
+#storybell #saved-books img {width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:8px}
+#storybell .book-info {display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--blue);margin-top:16px}
+#storybell #saved-books .empty {grid-column:1/-1;text-align:center;padding:64px 14px}
+#storybell #saved-books .empty button {margin:24px 0}
+#storybell dialog {width:min(90vw,510px);margin:auto;color:var(--ink);padding:46px 32px 32px;border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:0 10px 60px #10243136}
+#storybell dialog::backdrop {background:#142c3d66}
+#storybell dialog .x {position:absolute;top:19px;right:19px}
+#storybell dialog p {margin-top:17px}
+#storybell #toast {position:fixed;bottom:26px;left:50%;transform:translateX(-50%);padding:12px 20px;color:white;background:var(--ink);border-radius:14px;z-index:9;width:max-content;max-width:90vw}
+#storybell #request-error,#storybell #read-warning {color:var(--red);margin-top:12px}
+@media (max-width:1150px) {
+  #storybell {padding:0 4vw}
+  #storybell .opening {grid-template-columns:.94fr 1.06fr;gap:22px}
+  #storybell .choices {gap:9px}
+  #storybell .choices i:first-child {display:none}
+  #storybell select {padding-left:12px}
+}
+@media (max-width:840px) {
+  #storybell {padding:0 5vw}
+  #storybell .opening {display:flex;flex-direction:column;padding:32px 0;gap:28px}
+  #storybell .compose {max-width:570px}
+  #storybell .painting {width:min(100%,465px);margin:0}
+  #storybell .painting figcaption {margin:0}
+  #storybell h1 {font-size:clamp(46px,10.5vw,71px)}
+  #storybell .wide {display:none}
+  #storybell .spread {display:block;max-width:510px}
+  #storybell .picture-page {border-radius:6px 6px 0 0}
+  #storybell .picture-page img {aspect-ratio:auto}
+  #storybell .text-page {padding:24px 6% 46px;background:none}
+  #storybell .flourish {display:none}
+}
+@media (max-width:550px) {
+  #storybell .mast {padding:19px 0 16px}
+  #storybell .brand {font-size:26px;letter-spacing:-1px;gap:7px}
+  #storybell .brand svg {width:36px;height:36px}
+  #storybell nav {gap:15px}
+  #storybell .sample-sound span {display:none}
+  #storybell .shelf-link {min-height:38px;font-size:14px;padding:0 12px;gap:7px}
+  #storybell .prompt-heading {flex-wrap:wrap;row-gap:5px}
+  #storybell .prompt-heading label {font-size:15px}
+  #storybell .randomize {font-size:14px}
+  #storybell .choices {grid-template-columns:1.2fr .85fr 1fr;gap:7px}
+  #storybell select {height:46px;padding:0 19px 0 8px;font-size:15px}
+  #storybell .choices i:last-child {right:5px}
+  #storybell .choices label {font-size:14px}
+  #storybell .bookbar>div {gap:13px}
+  #storybell .bookbar button {font-size:14px;gap:4px}
+  #storybell footer {align-items:start;font-size:13px}
+  #storybell footer button {flex-shrink:0;font-size:13px;gap:4px}
+}
+@media (max-width:370px) {
+  #storybell nav {gap:10px}
+  #storybell .brand {font-size:23px}
+  #storybell .brand svg {width:30px}
+  #storybell .shelf-link {padding:0 8px}
+  #storybell .choices {grid-template-columns:1fr 1fr}
+  #storybell .choices label:first-child {grid-column:1/-1}
+  #storybell .bookbar>div i {display:none}
+}
+@media(prefers-reduced-motion:reduce){#storybell .book-spinner b {animation:none}}
+
+#storybell [data-do=resume] {display:flex;margin:14px auto 0;color:var(--red);text-decoration:underline}
+#storybell [data-do=resume][hidden] {display:none!important}
+#storybell .sample-sound {min-height:42px}
+#storybell .bookbar button {min-height:32px}
+#story-shell .html-container {padding:0!important}
+#storybell h2 {overflow-wrap:anywhere}
+@media(min-width:841px) and (max-height:850px) {
+  #storybell .mast {padding:15px 0}
+  #storybell .opening {padding:24px 0}
+  #storybell h1 {font-size:clamp(60px,9vh,78px)}
+  #storybell .painting {max-width:76vh;justify-self:center}
+  #storybell .lede {margin:14px 0 18px}
+  #storybell .spread {max-width:min(1100px,115vh)}
+  #storybell .text-page p {font-size:clamp(19px,2.95vh,25px)}
+  #storybell .bookbar {margin:12px 0}
+  #storybell #book-title {font-size:clamp(33px,5vh,45px)}
+  #storybell .turns {margin-bottom:14px}
+}
+@media(max-width:550px) {
+  #storybell .sample-sound {min-width:32px}
+  #storybell .mast {gap:8px}
+  #storybell .bookbar {margin:12px 0;gap:8px}
+  #storybell footer {gap:10px}
+  #storybell .text-page p {line-height:1.43}
+  #storybell .turns {gap:5px}
+  #storybell .narration button {min-width:155px}
+  #storybell .painting {max-width:300px}
+}

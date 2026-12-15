@@ -1,0 +1,92 @@
+<div id="storybell">
+  <header class="mast">
+    <button class="brand" data-do="home" aria-label="Storybell home">
+      <svg viewBox="0 0 58 54" width="50" height="46" fill="none" aria-hidden="true">
+        <path d="M3 19q13 0 24 11v19Q16 41 3 41zm52 0Q42 19 31 30v19q11-8 24-8Z" fill="#aa382e"/>
+        <path d="M2 45q12 0 23 6M56 45q-12 0-23 6" stroke="#193949" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M29 1q1 11 10 12-9 1-10 12-1-11-10-12 9-1 10-12M13 6q.4 5 5 6-4.6.7-5 6-.6-5.3-5-6 4.4-1 5-6m31-3q.7 6.5 6 7-5.3 1-6 7-.6-6-6-7 5.4-.5 6-7" fill="#c38a32"/>
+      </svg>Storybell
+    </button>
+    <nav aria-label="Storybell">
+      <button class="sample-sound" data-do="voice"><i data-icon="sound"></i><span>Hear Santa</span></button>
+      <button class="shelf-link" data-do="shelf"><i data-icon="books"></i>My books</button>
+    </nav>
+  </header>
+  <main>
+    <section id="create-view" class="opening">
+      <div class="compose">
+        <h1>Once upon<br><em>a bedtime.</em><svg class="glints" width="62" height="76" viewBox="0 0 62 76" fill="currentColor" aria-hidden="true"><path d="M21 27Q22 48 36 50 22 51 21 73 19 52 5 50 19 47 21 27M42 3Q43 17 53 18 43 20 42 33 41 20 32 18 41 17 42 3M51 42Q52 51 58 52 52 53 51 62 50 53 44 52 50 51 51 42"/></svg></h1>
+        <p class="lede">Turn your idea into an illustrated storybook,<br class="wide"> read aloud by Santa.</p>
+        <form id="story-form">
+          <div class="prompt-heading"><label for="story-idea">What’s your story about?</label>
+            <button type="button" class="randomize" data-do="shuffle"><i data-icon="dice"></i>Surprise me</button>
+          </div>
+          <div class="prompt-box">
+            <textarea id="story-idea" maxlength="400" required placeholder="A little fox finds a fallen star and sets out to return it to the sky…" rows="3"></textarea>
+            <span id="char-count">0 / 400</span>
+          </div>
+          <div class="choices">
+            <label>Language<span><i data-icon="globe"></i><select id="book-language">__LANGUAGES__</select><i data-icon="chevron"></i></span></label>
+            <label>Age range<span><i data-icon="bear"></i><select id="book-age"><option>3–5</option><option selected>6–8</option><option>9–12</option></select><i data-icon="chevron"></i></span></label>
+            <label>Length<span><i data-icon="book"></i><select id="book-length"><option value="4">4 pages</option><option value="6">6 pages</option><option value="8">8 pages</option></select><i data-icon="chevron"></i></span></label>
+          </div>
+          <button type="submit" class="primary" id="create-story"><i data-icon="magic"></i>Create my storybook</button>
+          <p role="alert" id="request-error" hidden></p>
+        </form>
+      </div>
+      <figure class="painting">
+        <img src="__HERO__" alt="Santa reads by lantern light to a fox in a golden scarf, a robin and a rabbit in a snowy forest." fetchpriority="high">
+        <figcaption><button data-do="sample" class="sample-book"><i data-icon="book"></i>Read a sample story<i data-icon="right"></i></button></figcaption>
+      </figure>
+    </section>
+    <section id="progress-view" class="centered" aria-live="polite" hidden>
+      <div class="book-spinner"><i data-icon="book"></i><b>✦</b><b>✦</b><b>✦</b></div>
+      <h2 id="stage-title" tabindex="-1">Writing your story…</h2>
+      <p class="note" id="stage-detail">Santa is finding the right words.</p>
+      <div class="steps"><span>Writing</span><span>Illustrating</span><span>Narrating</span></div>
+      <p class="note wait-note">A book can take a few minutes. Please keep this tab open.</p>
+    </section>
+    <section id="read-view" hidden>
+      <div class="bookbar">
+        <button data-do="home"><i data-icon="left"></i>New story</button>
+        <div><button data-do="save"><i data-icon="bookmark"></i><span>Save book</span></button>
+        <button data-do="download"><i data-icon="download"></i>Download</button></div>
+      </div>
+      <h2 id="book-title" tabindex="-1"></h2>
+      <p id="read-warning" class="note" hidden></p>
+      <div class="spread">
+        <div class="picture-page"><img id="page-picture" alt=""></div>
+        <article class="text-page"><div class="flourish">✦</div><p id="page-words"></p><span id="leaf"></span></article>
+      </div>
+      <div class="turns">
+        <button data-do="prev" aria-label="Previous page"><i data-icon="left"></i></button>
+        <div class="narration">
+          <button data-do="listen" class="primary"><i data-icon="play"></i><span>Read aloud</span></button>
+          <span id="position" aria-live="polite"></span>
+        </div>
+        <button data-do="next" aria-label="Next page"><i data-icon="right"></i></button>
+      </div>
+      <p class="note">Download saves a standalone book with pictures and audio. Open it in your browser to read or print.</p>
+    </section>
+    <section id="shelf-view" hidden>
+      <div class="bookbar"><button data-do="home"><i data-icon="left"></i>New story</button></div>
+      <h2 tabindex="-1">My books</h2>
+      <p class="note">Saved only in this browser on this device.</p>
+      <button data-do="resume" hidden>Return to your latest book</button>
+      <div id="saved-books"></div>
+    </section>
+  </main>
+  <footer>
+    <span>Grown-ups, please review each story before sharing.</span>
+    <button data-do="about"><i data-icon="info"></i>About Storybell</button>
+  </footer>
+  <dialog id="about-storybell">
+    <button class="x" aria-label="Close" data-do="close"><i data-icon="close"></i></button>
+    <h2>About Storybell</h2>
+    <p>Start with a short idea. English prompts work best. Choose the language of your book, the reader’s age and a length. You’ll get an original story, a picture for every page and a Santa-style reading.</p>
+    <p>For grown-ups to use together with children. Please leave out identifying details and review each book before sharing. AI can make mistakes, and characters can look different across pages.</p>
+    <p>Qwen writes the story in English and OPUS-MT translates it when needed. FLUX.2 [klein] paints the scenes. OmniVoice reads the story using a synthetic voice. __HOST_INFO__</p>
+    <p>Save book keeps a copy in this browser. Download a copy before clearing your browser data.</p>
+  </dialog>
+  <div role="status" id="toast" hidden></div>
+</div>
