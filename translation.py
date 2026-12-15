@@ -1,6 +1,10 @@
 """Translate a finished story on CPU without changing which scene goes on each page."""
 
+import json
+import os
 import re
+import subprocess
+import sys
 
 from lingua import Language
 
@@ -19,6 +23,21 @@ TO_ENGLISH = ("opus-mt-tc-big-gmq-en", "b243b46fc9e1eaf068ae0d8ae896ac1acd7d2380
 
 
 def translate_lines(spec, texts):
+    if not os.environ.get("SPACE_ID"):
+        return _translate_cpu(spec, texts)
+
+    # Even CPU model loading can probe CUDA. Keep that state out of the parent
+    # process that ZeroGPU forks to run the next writing, art or speech job.
+    result = subprocess.run(
+        [sys.executable, __file__],
+        input=json.dumps([spec, texts]), text=True, stdout=subprocess.PIPE,
+        env={**os.environ, "CUDA_VISIBLE_DEVICES": "", "OMP_NUM_THREADS": "2"},
+        timeout=180, check=True,
+    )
+    return json.loads(result.stdout)
+
+
+def _translate_cpu(spec, texts):
     import torch
     from transformers import MarianMTModel, MarianTokenizer
 
@@ -59,3 +78,10 @@ def translate(story, language):
     for target, original in zip(localized["pages"], story["pages"], strict=True):
         target["scene"] = original["scene"]
     return localized
+
+
+if __name__ == "__main__":
+    model_spec, lines = json.load(sys.stdin)
+    if model_spec not in [list(spec) for spec in (TO_ENGLISH, *MODELS.values())]:
+        raise ValueError("Unknown translation model")
+    json.dump(_translate_cpu(model_spec, lines), sys.stdout)

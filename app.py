@@ -3,6 +3,9 @@
 import os
 from pathlib import Path
 
+# Let the ZeroGPU worker initialize CUDA only after it has a GPU assigned.
+os.environ.setdefault("PYTORCH_NVML_BASED_CUDA_CHECK", "1")
+
 from pipeline import HOSTED, generate, preload
 
 import gradio as gr

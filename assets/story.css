@@ -166,6 +166,10 @@
 #storybell [data-do=resume] {display:flex;margin:14px auto 0;color:var(--red);text-decoration:underline}
 #storybell [data-do=resume][hidden] {display:none!important}
 #storybell .sample-sound {min-height:42px}
+/* The direct Space URL has a floating Hub toolbar above the app. */
+@media(min-width:560px) {
+  body:has(#huggingface-space-header) #storybell .mast {padding-top:64px}
+}
 #storybell .bookbar button {min-height:32px}
 #story-shell .html-container {padding:0!important}
 #storybell h2 {overflow-wrap:anywhere}

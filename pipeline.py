@@ -100,7 +100,8 @@ def failure(exc, stage):
     # Avoid logging user input or returning exception data to the client.
     log.warning("Failed at %s (%s)", stage, type(exc).__name__)
     detail = str(exc).casefold()
-    if "quota" in detail or "zerogpu" in detail or "gpu duration" in detail:
+    if ("quota" in detail or "zerogpu" in detail or "gpu duration" in detail
+            or type(exc).__name__.startswith("ZeroGPU")):
         return "GPU time is unavailable. Try again later, or enjoy the sample book now."
     return f"Something went wrong while {stage}. Try again with a shorter story."
 

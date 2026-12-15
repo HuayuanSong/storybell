@@ -27,11 +27,10 @@ class Narrator:
     def __init__(self, device):
         path = snapshot_download(MODEL, revision=REVISION)
         self.model = OmniVoice.from_pretrained(
-            path, device_map="cpu" if device == "mps" else device,
+            path, device_map="cpu",
             dtype=torch.float32 if device == "cpu" else torch.bfloat16,
-        ).eval()
+        ).eval().to(device)
         if device == "mps":
-            self.model.to(device)
             self.model.audio_tokenizer.to("cpu")
 
     @torch.inference_mode()
