@@ -1,6 +1,8 @@
 """Storybell Gradio entry point. Keep inference out of the web UI."""
 
+import json
 import os
+from html import escape
 from pathlib import Path
 
 # Let the ZeroGPU worker initialize CUDA only after it has a GPU assigned.
@@ -21,14 +23,22 @@ def css():
     for key, file in [
         ("BODY", "Figtree.ttf"), ("DISPLAY", "fraunces-600.woff2"),
         ("ITALIC", "fraunces-500.woff2"), ("READING", "fraunces-400.woff2"),
+        ("COVER", "cover.svg"),
     ]:
         style = style.replace(f"__{key}__", PUBLIC + file)
     return style
 
 
+def language_option(code, name):
+    # Send just the title to the cover. The browser only requests audio on open.
+    sample = ASSETS / ("sample.json" if code == "en" else f"sample-{code}.json")
+    title = json.loads(sample.read_text())["title"]
+    return f'<option value="{code}" data-title="{escape(title)}">{name}</option>'
+
+
 def template():
     html = (ASSETS / "story.html").read_text()
-    options = "".join(f'<option value="{code}">{name}</option>' for code, name in LANGUAGES.items())
+    options = "".join(language_option(code, name) for code, name in LANGUAGES.items())
     hosting = ("Books are made on Hugging Face ZeroGPU. Daily limits and queues apply."
                if HOSTED else "This copy makes books on your computer.")
     return (html.replace("__LANGUAGES__", options).replace("__HERO__", PUBLIC + "reader.webp")

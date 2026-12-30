@@ -14,30 +14,42 @@
   </header>
   <main>
     <section id="create-view" class="opening">
-      <div class="compose">
-        <h1>Once upon<br><em>a bedtime.</em><svg class="glints" width="62" height="76" viewBox="0 0 62 76" fill="currentColor" aria-hidden="true"><path d="M21 27Q22 48 36 50 22 51 21 73 19 52 5 50 19 47 21 27M42 3Q43 17 53 18 43 20 42 33 41 20 32 18 41 17 42 3M51 42Q52 51 58 52 52 53 51 62 50 53 44 52 50 51 51 42"/></svg></h1>
-        <p class="lede">Turn your idea into an illustrated storybook,<br class="wide"> read aloud by Santa.</p>
-        <form id="story-form">
-          <div class="prompt-heading"><label for="story-idea">What’s your story about?</label>
+      <div class="intro">
+        <h1 tabindex="-1">Once upon<br><em>a bedtime.</em><svg class="glints" width="62" height="76" viewBox="0 0 62 76" fill="currentColor" aria-hidden="true"><path d="M21 27Q22 48 36 50 22 51 21 73 19 52 5 50 19 47 21 27M42 3Q43 17 53 18 43 20 42 33 41 20 32 18 41 17 42 3M51 42Q52 51 58 52 52 53 51 62 50 53 44 52 50 51 51 42"/></svg></h1>
+        <p class="lede">Turn your idea into an illustrated storybook, read aloud by Santa.</p>
+      </div>
+      <form id="story-form">
+        <label for="story-idea">What’s your story about?</label>
+        <div class="prompt-box">
+          <textarea id="story-idea" maxlength="400" required placeholder="Two little penguins build a secret library inside an iceberg…" rows="2" aria-describedby="char-count"></textarea>
+          <div class="prompt-tools">
             <button type="button" class="randomize" data-do="shuffle"><i data-icon="dice"></i>Surprise me</button>
-          </div>
-          <div class="prompt-box">
-            <textarea id="story-idea" maxlength="400" required placeholder="A little fox finds a fallen star and sets out to return it to the sky…" rows="3"></textarea>
             <span id="char-count">0 / 400</span>
           </div>
-          <div class="choices">
-            <label>Language<span><i data-icon="globe"></i><select id="book-language">__LANGUAGES__</select><i data-icon="chevron"></i></span></label>
-            <label>Age range<span><i data-icon="bear"></i><select id="book-age"><option>3–5</option><option selected>6–8</option><option>9–12</option></select><i data-icon="chevron"></i></span></label>
-            <label>Length<span><i data-icon="book"></i><select id="book-length"><option value="4">4 pages</option><option value="6">6 pages</option><option value="8">8 pages</option></select><i data-icon="chevron"></i></span></label>
-          </div>
-          <button type="submit" class="primary" id="create-story"><i data-icon="magic"></i>Create my storybook</button>
-          <p role="alert" id="request-error" hidden></p>
-        </form>
-      </div>
-      <figure class="painting">
-        <img src="__HERO__" alt="Santa reads by lantern light to a fox in a golden scarf, a robin and a rabbit in a snowy forest." fetchpriority="high">
-        <figcaption><button data-do="sample" class="sample-book"><i data-icon="book"></i>Read a sample story<i data-icon="right"></i></button></figcaption>
-      </figure>
+        </div>
+        <div class="choices">
+          <label>Language<span><i data-icon="globe"></i><select id="book-language">__LANGUAGES__</select><i data-icon="chevron"></i></span></label>
+          <label>Age range<span><i data-icon="bear"></i><select id="book-age"><option>3–5</option><option selected>6–8</option><option>9–12</option></select><i data-icon="chevron"></i></span></label>
+          <label>Length<span><i data-icon="book"></i><select id="book-length"><option value="4">4 pages</option><option value="6">6 pages</option><option value="8">8 pages</option></select><i data-icon="chevron"></i></span></label>
+        </div>
+        <button type="submit" class="primary" id="create-story"><i data-icon="magic"></i>Create my storybook</button>
+        <p role="alert" id="request-error" hidden></p>
+      </form>
+      <button data-do="sample" class="sample-book" aria-labelledby="sample-action sample-title">
+        <span class="hardcover">
+          <span class="ribbon"></span>
+          <span class="cover">
+            <span id="sample-title"></span>
+            <img src="__HERO__" width="1254" height="1254" alt="Santa reads by lantern light to a fox in a golden scarf, a robin and a rabbit in a snowy forest." fetchpriority="high">
+          </span>
+        </span>
+        <span class="sample-action" id="sample-action">
+          <i data-icon="book"></i>
+          <span id="sample-label">Read <span>a </span>sample<span> story</span></span>
+          <span class="opening-book">Opening…</span>
+          <i data-icon="right"></i>
+        </span>
+      </button>
     </section>
     <section id="progress-view" class="centered" aria-live="polite" hidden>
       <div class="book-spinner"><i data-icon="book"></i><b>✦</b><b>✦</b><b>✦</b></div>
@@ -56,7 +68,7 @@
       <p id="read-warning" class="note" hidden></p>
       <div class="spread">
         <div class="picture-page"><img id="page-picture" alt=""></div>
-        <article class="text-page"><div class="flourish">✦</div><p id="page-words"></p><span id="leaf"></span></article>
+        <article class="text-page"><div class="flourish" aria-hidden="true">✦</div><p id="page-words"></p></article>
       </div>
       <div class="turns">
         <button data-do="prev" aria-label="Previous page"><i data-icon="left"></i></button>
@@ -66,7 +78,7 @@
         </div>
         <button data-do="next" aria-label="Next page"><i data-icon="right"></i></button>
       </div>
-      <p class="note">Download saves a standalone book with pictures and audio. Open it in your browser to read or print.</p>
+      <p class="note">Download your book to read, listen or print offline.</p>
     </section>
     <section id="shelf-view" hidden>
       <div class="bookbar"><button data-do="home"><i data-icon="left"></i>New story</button></div>
@@ -80,9 +92,9 @@
     <span>Grown-ups, please review each story before sharing.</span>
     <button data-do="about"><i data-icon="info"></i>About Storybell</button>
   </footer>
-  <dialog id="about-storybell">
+  <dialog id="about-storybell" aria-labelledby="about-title">
     <button class="x" aria-label="Close" data-do="close"><i data-icon="close"></i></button>
-    <h2>About Storybell</h2>
+    <h2 id="about-title">About Storybell</h2>
     <p>Start with a short idea. English prompts work best. Choose the language of your book, the reader’s age and a length. You’ll get an original story, a picture for every page and a Santa-style reading.</p>
     <p>For grown-ups to use together with children. Please leave out identifying details and review each book before sharing. AI can make mistakes, and characters can look different across pages.</p>
     <p>Qwen writes the story in English and OPUS-MT translates it when needed. FLUX.2 [klein] paints the scenes. OmniVoice reads the story using a synthetic voice. __HOST_INFO__</p>

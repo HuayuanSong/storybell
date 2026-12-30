@@ -17,11 +17,18 @@ def exercise(page, folder):
     for width in (320, 390, 840, 1280):
         page.set_viewport_size({"width": width, "height": 800})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.locator('[data-do="voice"] span').is_visible()
+        sample = page.locator("#sample-label").bounding_box()
+        assert sample["y"] + sample["height"] <= 800
 
     for language in ("en", "de", "es", "fr", "it", "pt", "da"):
         page.locator("#book-language").select_option(language)
+        cover = page.locator("#sample-title")
+        assert cover.get_attribute("lang") == language
+        title = cover.text_content()
         click("sample")
         page.wait_for_selector("#read-view")
+        assert page.locator("#book-title").text_content() == title
         assert page.locator("#page-words").get_attribute("lang") == language
         if language != "da":
             click("home")
@@ -33,6 +40,11 @@ def exercise(page, folder):
     click("listen")
     page.keyboard.press("ArrowRight")
     assert "3 of 4" in page.locator("#position").inner_text()
+    click("shelf")
+    assert page.locator('[data-do="resume"]').is_hidden()
+    click("home")
+    click("sample")
+    page.wait_for_selector("#read-view")
     click("save")
     page.wait_for_function('document.querySelector("[data-do=save]").innerText.includes("Saved")')
     with page.expect_download() as saved:

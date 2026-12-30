@@ -36,7 +36,16 @@ const narration = new Audio();
 const santa = new Audio("/gradio_api/file=assets/santa.wav");
 santa.preload="none";
 const idea = el("story-idea");
+if(!CSS.supports("field-sizing","content"))idea.style.resize="vertical";
 const about = el("about-storybell");
+const language = el("book-language");
+function updateCover(){
+  const title=el("sample-title");
+  title.lang=language.value;
+  title.textContent=language.selectedOptions[0].dataset.title;
+}
+language.addEventListener("change",updateCover);
+updateCover();
 const views=["create","read","shelf","progress"];
 const showToast = message => {
   clearTimeout(toastTimer);
@@ -48,7 +57,7 @@ const showToast = message => {
 function view(name){
   stop();
   views.forEach(id=>el(id+"-view").hidden=id!==name);
-  const heading=el(name+"-view").querySelector("h2");
+  const heading=el(name+"-view").querySelector("h1,h2");
   if(heading) heading.focus({preventScroll:true});
   if(root.getBoundingClientRect().top < -15) root.scrollIntoView({block:"start"});
   action("home").disabled = pending;
@@ -92,7 +101,6 @@ function display(index, speak=false){
   const img=el("page-picture");
   img.alt=item.alt||"Story illustration, page "+(page+1);
   img.src=item.image;
-  el("leaf").textContent=page+1;
   el("position").textContent="Page "+(page+1)+" of "+book.pages.length;
   action("prev").disabled=page===0;
   action("next").disabled=page===book.pages.length-1;
@@ -108,7 +116,7 @@ narration.onended=()=>{
 };
 function openBook(value,saved=false){
   book=value;
-  if(!saved && book.id!=="sample")latest=book;
+  if(!saved && !book.id.startsWith("sample"))latest=book;
   for(const id of ["book-title","page-words"]) el(id).lang=book.lang;
   el("book-title").textContent=book.title;
   el("read-warning").textContent=book.warning||"";
@@ -242,8 +250,9 @@ root.addEventListener("click",async ev=>{
       }
       case "sample":{
         btn.disabled=true;
-        const example=await sampleBook(el("book-language").value);
-        if(!pending && !el("create-view").hidden)openBook(example);
+        btn.setAttribute("aria-busy","true");
+        const example=await sampleBook(language.value);
+        if(!pending && !el("create-view").hidden && example.lang===language.value)openBook(example);
         break;
       }
       case "prev":display(page-1,autoPlay);break;
@@ -264,7 +273,12 @@ root.addEventListener("click",async ev=>{
   } catch(e) {
     btn.disabled=false;
     showToast(["save","shelf"].includes(btn.dataset.do)?"Browser storage is unavailable. Try Download instead.":"Couldn’t open this item. Please try again.");
-  } finally { if(btn.dataset.do==="sample")btn.disabled=false; }
+  } finally {
+    if(btn.dataset.do==="sample"){
+      btn.disabled=false;
+      btn.removeAttribute("aria-busy");
+    }
+  }
 });
 document.addEventListener("keydown",ev=>{
   if(el("read-view").hidden||about.open||ev.metaKey||ev.altKey||ev.ctrlKey)return;
@@ -286,6 +300,7 @@ function fail(message){
   view("create");
   el("request-error").textContent=message;
   el("request-error").hidden=false;
+  el("request-error").scrollIntoView({block:"nearest"});
   el("create-story").disabled=false;
 }
 window.storybellResult = data => {
@@ -302,7 +317,7 @@ el("story-form").onsubmit=ev=>{
   if(pending)return;
   if(!idea.value.trim()){idea.setCustomValidity("Add an idea to begin.");idea.reportValidity();return}
   window.storybellInput=JSON.stringify({
-    idea:idea.value.trim(),language:el("book-language").value,
+    idea:idea.value.trim(),language:language.value,
     age:el("book-age").value,length:Number(el("book-length").value)
   });
   el("request-error").hidden=true;

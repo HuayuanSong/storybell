@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 540" fill="#edc575">
+  <defs>
+    <linearGradient id="foil" x2="1" y2=".6">
+      <stop stop-color="#b58546"/><stop offset=".22" stop-color="#f8d68e"/>
+      <stop offset=".5" stop-color="#ca9145"/><stop offset=".76" stop-color="#ffdf95"/>
+      <stop offset="1" stop-color="#cc974b"/>
+    </linearGradient>
+    <pattern id="cloth" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 0H3M0 0V3" stroke="#fff" stroke-opacity=".065"/>
+      <path d="M0 2H3M2 0V3" stroke="#04171d" stroke-opacity=".14"/>
+    </pattern>
+    <path id="star" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12"/>
+    <g id="twig">
+      <path d="M0 0Q16 18 58 16" stroke="#edc575" fill="none"/>
+      <path d="M7 6Q-1 4-2-6Q6-4 7 6M14 10Q7 6 11-4Q17 0 14 10M23 13Q16 5 23 0Q27 6 23 13M34 15Q29 7 37 4Q39 9 34 15M44 16Q44 8 51 9Q52 14 44 16M14 10Q2 7 1 14Q9 18 14 10M25 14Q14 13 12 21Q20 23 25 14M37 16Q26 15 26 25Q36 24 37 16M48 16Q42 17 40 24Q47 24 48 16"/>
+      <circle cx="59" cy="16" r="2"/><circle cx="3" cy="22" r="1.5"/><circle cx="30" cy="4" r="1.5"/>
+    </g>
+    <g id="side">
+      <use href="#star" transform="translate(57 33) scale(.8)"/>
+      <use href="#star" transform="translate(74 150) scale(.55)"/>
+      <use href="#star" transform="translate(108 167) scale(.95)"/>
+      <use href="#star" transform="translate(63 202) scale(.9)"/>
+      <use href="#star" transform="translate(62 439) scale(.6)"/>
+      <use href="#star" transform="translate(96 466) scale(1.2)"/>
+      <use href="#star" transform="translate(57 506) scale(.8)"/>
+      <circle cx="90" cy="145" r="2"/><circle cx="84" cy="187" r="2.5"/><circle cx="145" cy="158" r="1.8"/>
+      <circle cx="64" cy="231" r="1.7"/><circle cx="116" cy="488" r="2"/><circle cx="74" cy="478" r="2"/>
+      <circle cx="84" cy="423" r="2.2"/><circle cx="131" cy="473" r="1.5"/>
+      <use href="#twig" transform="translate(144 495) rotate(-4)"/>
+      <use href="#twig" transform="translate(77 49) scale(.59) rotate(-38)"/>
+    </g>
+  </defs>
+  <path fill="url(#cloth)" d="M0 0H440V540H0z"/>
+  <g stroke="url(#foil)" fill="none">
+    <rect x="41" y="16" width="383" height="508" rx="4" stroke-width="1.5"/>
+    <path d="M79 22H386Q386 54 418 54V486Q386 486 386 518H79Q79 486 47 486V54Q79 54 79 22Z"/>
+    <circle cx="232.5" cy="320" r="163" stroke-width="3"/>
+    <circle cx="232.5" cy="320" r="169"/>
+    <path d="M7 31H24M7 36H24M7 503H24M7 508H24" stroke-width="2"/>
+  </g>
+  <use href="#side"/>
+  <use href="#side" transform="translate(465 0) scale(-1 1)"/>
+  <use href="#star" transform="translate(232.5 39)"/>
+  <use href="#star" transform="translate(232.5 502)"/>
+  <path d="M147 39L214 38L218 39L214 40ZM318 39L251 38L247 39L251 40Z"/>
+  <circle cx="141" cy="39" r="1.6"/><circle cx="324" cy="39" r="1.6"/>
+</svg>
