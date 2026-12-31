@@ -4,6 +4,10 @@
 
 Turn an idea into an illustrated bedtime story, read aloud in a Santa-style voice. Storybell runs in Gradio on Hugging Face ZeroGPU.
 
+**52-second demo** · Follow Finn through the snowy woods in *The Little Red Fox and the Snowy Lullaby*. Storybell generated the four illustrated pages and narration locally. The video speeds up generation and plays the full reading at its original pace.
+
+https://github.com/user-attachments/assets/471abd4b-c95b-4024-8182-e9f4cc1aedb2
+
 Try *“Two penguins start a library inside an iceberg.”* Choose **4, 6 or 8 pages**, an age range of **3–5, 6–8 or 9–12**, and a language. Storybell writes the story, paints a different scene for each page and records the narration.
 
 [![Storybell showing the first page of The Little Fox and the Falling Star. Pip finds a glowing star in the snow.](docs/reader.jpg)](https://huggingface.co/spaces/huathedev/storybell)
